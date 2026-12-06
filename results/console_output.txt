@@ -1,0 +1,266 @@
+========================================================================
+PART A: SIMULATION
+========================================================================
+ rho_true   n    xbar    ybar    s_x    s_y       r  beta1_OLS  beta1_check_r_sy_over_sx  PC1_angle_deg  PC1_angle_se_deg  PC1_slope_derived  p_sphericity  TLS_minus_PC1_deg  lambda1  lambda2
+     -0.9 500 -0.0376  0.0815 1.0052 2.0193 -0.8899    -1.7877                   -1.7877       -65.1668            0.5012            -2.1609           0.0               -0.0   4.9132   0.1745
+     -0.5 500  0.0161 -0.2441 0.9761 1.9401 -0.4926    -0.9790                   -0.9790       -73.2163            1.2529            -3.3156           0.0               -0.0   4.0455   0.6714
+      0.0 500 -0.0097 -0.0657 0.9959 2.1077  0.0746     0.1579                    0.1579        87.4070            1.5496            22.0815           0.0                0.0   4.4495   0.9847
+      0.5 500  0.0293  0.0203 1.0130 1.9747  0.4843     0.9440                    0.9440        73.0028            1.2954             3.2714           0.0                0.0   4.1955   0.7301
+      0.9 500 -0.0438 -0.0460 0.9250 1.8740  0.8778     1.7783                    1.7783        65.5581            0.5273             2.2002           0.0                0.0   4.2036   0.1641
+
+Diagnostics (simulation):
+              dataset   n  skew_x  skew_y  exkurt_x  exkurt_y   bp_p  resid_lag1_autocorr  durbin_watson  mardia_skew  mardia_skew_p  mardia_kurt  mardia_kurt_p
+Simulation rho = -0.9 500  0.0495  0.0166   -0.1511    0.0008 0.2997               0.0633         1.8733       0.0175         0.8342       7.9564         0.9030
+Simulation rho = -0.5 500  0.0125  0.0024   -0.2715    0.1723 0.5404              -0.0645         2.1260       0.0230         0.7507       8.0413         0.9081
+ Simulation rho = 0.0 500 -0.1270 -0.0238   -0.1788   -0.3155 0.9672              -0.0103         2.0185       0.0169         0.8435       7.3721         0.0792
+ Simulation rho = 0.5 500 -0.0516 -0.0600   -0.0515    0.0990 0.7555               0.0037         1.9913       0.0097         0.9375       8.0170         0.9620
+ Simulation rho = 0.9 500 -0.0507  0.1274    0.3552    0.2631 0.6955               0.0289         1.9392       0.0631         0.2616       8.2668         0.4559
+
+Ellipse coverage (simulation):
+     dataset  nominal  observed   diff  binomial_se  outside_95_band
+sim rho=-0.9     0.50     0.490 -0.010       0.0224            False
+sim rho=-0.9     0.80     0.806  0.006       0.0179            False
+sim rho=-0.9     0.90     0.898 -0.002       0.0134            False
+sim rho=-0.9     0.95     0.956  0.006       0.0097            False
+sim rho=-0.9     0.99     0.994  0.004       0.0044            False
+sim rho=-0.5     0.50     0.502  0.002       0.0224            False
+sim rho=-0.5     0.80     0.818  0.018       0.0179            False
+sim rho=-0.5     0.90     0.902  0.002       0.0134            False
+sim rho=-0.5     0.95     0.946 -0.004       0.0097            False
+sim rho=-0.5     0.99     0.988 -0.002       0.0044            False
+ sim rho=0.0     0.50     0.484 -0.016       0.0224            False
+ sim rho=0.0     0.80     0.808  0.008       0.0179            False
+ sim rho=0.0     0.90     0.916  0.016       0.0134            False
+ sim rho=0.0     0.95     0.952  0.002       0.0097            False
+ sim rho=0.0     0.99     0.998  0.008       0.0044            False
+ sim rho=0.5     0.50     0.496 -0.004       0.0224            False
+ sim rho=0.5     0.80     0.798 -0.002       0.0179            False
+ sim rho=0.5     0.90     0.892 -0.008       0.0134            False
+ sim rho=0.5     0.95     0.946 -0.004       0.0097            False
+ sim rho=0.5     0.99     0.990  0.000       0.0044            False
+ sim rho=0.9     0.50     0.496 -0.004       0.0224            False
+ sim rho=0.9     0.80     0.808  0.008       0.0179            False
+ sim rho=0.9     0.90     0.912  0.012       0.0134            False
+ sim rho=0.9     0.95     0.946 -0.004       0.0097            False
+ sim rho=0.9     0.99     0.988 -0.002       0.0044            False
+
+[Regression toward the mean, rho=0.5, unit variances]  OLS slope=0.461, PC1 (= orthogonal) slope=0.911
+
+========================================================================
+ORTHOGONAL TRAJECTORIES
+========================================================================
+
+ORTHOGONAL TRAJECTORIES OF THE BIVARIATE-NORMAL DENSITY CONTOURS
+-----------------------------------------------------------------
+Let Z ~ N(mu, Sigma) and q(z) = (z - mu)' Sigma^{-1} (z - mu).
+The density is f(z) = (2 pi)^{-1} |Sigma|^{-1/2} exp(-q/2), so the contour
+f = c is the level set q = k, an ellipse.
+
+Step 1. Slope of a contour.
+  Along a contour dq = grad q . dz = 0, and grad q = 2 Sigma^{-1} (z - mu).
+  Write P = Sigma^{-1} = [[p11, p12], [p12, p22]], a = x - mu_x, b = y - mu_y.
+      dy/dx |contour = -(p11 a + p12 b) / (p12 a + p22 b).
+
+Step 2. The orthogonal family.
+  A curve is orthogonal to every contour where its slope is the negative
+  reciprocal of the contour slope:
+      dy/dx = (p12 a + p22 b) / (p11 a + p12 b).                      (ODE)
+  With sigma_x, sigma_y, rho:
+      dy/dx = (b/sigma_y^2 - rho a/(sigma_x sigma_y))
+              / (a/sigma_x^2 - rho b/(sigma_x sigma_y)).
+  As an autonomous system this is  dz/dt = -Sigma^{-1}(z - mu),  the path of
+  steepest ascent of f. This system is what the code integrates (solve_ivp).
+
+Step 3. Solution.
+  Put u = V'(z - mu) with Sigma = V diag(l1, l2) V', l1 >= l2.
+  Then du_i/dt = -u_i / l_i, so u_i(t) = u_i(0) exp(-t / l_i).
+  Eliminating t:   exp(-t) = (u1/u1(0))^{l1} = (u2/u2(0))^{l2}, hence
+      |u2| = C |u1|^{l1 / l2}.
+  The code compares this closed form with the numerical solution.
+
+Consequences.
+  * Every trajectory ends at mu, tangent to PC1 (the exponent l1/l2 > 1 makes
+    |u2| much smaller than |u1| near mu).
+  * rho = 0 and sigma_x = sigma_y: l1 = l2, exponent 1, trajectories are the
+    straight radial lines orthogonal to the circular contours.
+  * |rho| -> 1: l1/l2 -> infinity. The trajectories run almost parallel to PC1
+    for a long way and bend sharply near the contour.
+  * Only the two principal axes are straight trajectories. The regression lines
+    are not trajectories.
+  * Setting the denominator of the contour slope to zero (vertical tangent)
+    gives b = -(p12/p22) a = rho (sigma_y/sigma_x) a: the OLS line of y on x
+    joins the points where the contours have vertical tangents. Horizontal
+    tangents (numerator zero) give the OLS line of x on y.
+
+ rho  exponent  max_dev_from_90_deg  max_ode_vs_closed
+-0.9        19                0.188           7.17e-10
+-0.5         3               0.0682           3.89e-10
+   0         1             5.14e-11            2.8e-10
+ 0.5         3               0.0682           3.89e-10
+ 0.9        19                0.188           7.17e-10
+
+========================================================================
+PART B: WEST BENGAL AQI DATA
+========================================================================
+Using station_day.csv (set DATA_PATH to choose another file)
+Reading station_day.csv ...
+Joined station metadata from /home/claude/wb/real/stations.csv: 100.0% of rows matched.
+Detected columns: {'state': 'State', 'city': 'City', 'station': 'StationId', 'date': 'Date', 'x': 'PM10', 'y': 'PM2.5'}
+Rows in file: 108,035; West Bengal rows: 3,165
+Usable rows with both PM10 and PM2.5 (and a valid date): 3,021 of 3,165
+Share of rows with PM2.5 above PM10 (physically impossible, instrument error): 0.001
+Cities: 1 | stations: 7 | period: 2018-04-10 to 2020-07-01
+Bootstrap setting: daily data: 7-day blocks
+[Trajectories, log scale] {'exponent': 43.1589, 'max_dev_from_90_deg': 0.107272, 'max_ode_vs_closed': 0.0}
+[TLS = PC1 check, raw] numeric minimiser 29.402618 deg, PC1 29.402618 deg, difference 1.86e-08 deg
+[TLS = PC1 check, log] numeric minimiser 47.395415 deg, PC1 47.395415 deg, difference -3.15e-08 deg
+                            0         1
+scale                     raw       log
+n                        3021      3021
+xbar                 110.8114    4.3728
+ybar                   58.699    3.6867
+s_x                   90.1326    0.8475
+s_y                   52.1459     0.918
+r                      0.9496    0.9544
+beta1_OLS              0.5494    1.0338
+PC1_slope              0.5635    1.0873
+PC1_angle_deg         29.4026   47.3954
+PC1_angle_se_deg       0.1473    0.1625
+p_sphericity              0.0       0.0
+SS_vertical_OLS   807391.1011  226.7366
+SS_vertical_orth  812311.0974  232.9476
+SS_perp_OLS       620207.7324  109.6007
+SS_perp_orth      616523.3471  106.7461
+
+Diagnostics:
+                                    0                 1
+dataset              West Bengal: raw  West Bengal: log
+n                                3021              3021
+skew_x                         1.3294            -0.066
+skew_y                         1.6995           -0.1468
+exkurt_x                       1.7736           -0.9249
+exkurt_y                       3.6313           -0.7047
+bp_p                              0.0            0.0922
+resid_lag1_autocorr            0.7503            0.6673
+durbin_watson                  0.4994            0.6648
+mardia_skew                   10.2562            4.7506
+mardia_skew_p                     0.0               0.0
+mardia_kurt                   28.1006              19.8
+mardia_kurt_p                     0.0               0.0
+
+Ellipse coverage:
+dataset  nominal  observed    diff  binomial_se  outside_95_band
+    raw     0.50    0.7845  0.2845       0.0091             True
+    raw     0.80    0.8835  0.0835       0.0073             True
+    raw     0.90    0.9149  0.0149       0.0055             True
+    raw     0.95    0.9259 -0.0241       0.0040             True
+    raw     0.99    0.9510 -0.0390       0.0018             True
+    log     0.50    0.5558  0.0558       0.0091             True
+    log     0.80    0.8467  0.0467       0.0073             True
+    log     0.90    0.9318  0.0318       0.0055             True
+    log     0.95    0.9639  0.0139       0.0040             True
+    log     0.99    0.9811 -0.0089       0.0018             True
+
+Deming slope, raw scale (equal error variances, delta = 1): 0.5635
+ delta_relative   slope
+        0.01000 0.60868
+        0.04642 0.60660
+        0.21544 0.59850
+        1.00000 0.57855
+        4.64159 0.55926
+       21.54435 0.55179
+      100.00000 0.54991
+
+Deming slope, log scale (delta = 1): 1.0873
+ delta_relative   slope
+        0.01000 1.13392
+        0.04642 1.13042
+        0.21544 1.11676
+        1.00000 1.08318
+        4.64159 1.05062
+       21.54435 1.03792
+      100.00000 1.03472
+
+By city:
+  group    n      r  ols_slope  pc1_angle_deg  pc1_angle_se_deg  median_ratio_Y_over_X
+Kolkata 3021 0.9496     0.5494        29.4026            0.1473                 0.5247
+
+By station:
+                                       group   n      r  ols_slope  pc1_angle_deg  pc1_angle_se_deg  median_ratio_Y_over_X
+                   Victoria, Kolkata - WBPCB 748 0.9744     0.6152        31.9783            0.2174                 0.5490
+Rabindra Bharati University, Kolkata - WBPCB 572 0.9343     0.5475        29.5250            0.3923                 0.5146
+               Fort William, Kolkata - WBPCB 397 0.9800     0.5437        28.7616            0.2465                 0.5342
+                   Jadavpur, Kolkata - WBPCB 392 0.9159     0.4667        25.7918            0.4975                 0.5146
+                Bidhannagar, Kolkata - WBPCB 312 0.9363     0.4726        25.8747            0.4783                 0.4982
+                 Ballygunge, Kolkata - WBPCB 307 0.9209     0.5859        31.5367            0.6180                 0.5164
+           Rabindra Sarobar, Kolkata - WBPCB 293 0.9702     0.5101        27.3254            0.3413                 0.4942
+
+Stability by month of the year, all years pooled:
+group   n     r  r_lo  r_hi  ols_slope  slope_lo  slope_hi  pc1_angle  angle_lo  angle_hi
+  Jan 278 0.919 0.865 0.958      0.611     0.525     0.678     32.722    29.096    35.180
+  Feb 253 0.885 0.815 0.949      0.492     0.381     0.591     27.446    21.888    31.447
+  Mar 273 0.940 0.918 0.957      0.510     0.464     0.544     27.674    25.486    29.305
+  Apr 266 0.738 0.527 0.939      0.343     0.211     0.532     20.606    13.155    28.974
+  May 241 0.782 0.577 0.950      0.299     0.170     0.455     17.514    10.116    25.323
+  Jun 342 0.898 0.850 0.927      0.497     0.454     0.562     27.560    25.192    31.142
+  Jul 162 0.942 0.901 0.965      0.492     0.457     0.543     26.743    25.010    29.650
+  Aug 188 0.932 0.906 0.955      0.532     0.496     0.588     28.803    26.963    31.473
+  Sep 234 0.953 0.907 0.975      0.586     0.524     0.627     31.027    28.475    32.642
+  Oct 246 0.891 0.838 0.957      0.595     0.541     0.680     32.508    30.518    35.400
+  Nov 261 0.870 0.774 0.929      0.564     0.478     0.636     31.397    27.486    34.803
+  Dec 277 0.913 0.856 0.950      0.620     0.545     0.691     33.240    29.971    36.306
+
+INTERPRETATION AND LIMITS (West Bengal, PM2.5 against PM10)
+-----------------------------------------------------------
+OLS (y on x) minimises the sum of squared VERTICAL residuals. Its slope is
+r s_y / s_x. Regressing x on y gives a different line. Both pass through the
+centroid, and the angle between them closes as |r| approaches 1.
+
+Orthogonal regression (total least squares) minimises the sum of squared
+PERPENDICULAR distances. For centred data this sum equals (n-1)(tr S - v'Sv)
+for a unit direction v, so the minimiser is the eigenvector of the largest
+eigenvalue of S. Orthogonal regression and the first principal axis (PC1) are
+therefore one line, not two estimates that happen to agree. The code builds it
+once and checks the equality numerically.
+
+Zero covariance. If s_xy = 0 and s_x != s_y, PC1 is the axis of the larger
+variance and is well defined; only its slope is 0 or infinite. If s_xy = 0 and
+s_x = s_y the contours are circles and PC1 is not identified. The code reports
+the PC1 angle with an asymptotic standard error and a sphericity test.
+
+Density contours. (z - mu)' S^{-1} (z - mu) = c are ellipses centred at the mean,
+with axes along the eigenvectors and half-lengths sqrt(c lambda_i). Their
+orthogonal trajectories are derived in ODE_DERIVATION.
+
+Units. PM2.5 and PM10 are both in ug/m3, so equal axis scaling and perpendicular
+distances are meaningful on the raw scale. (The CO against sensor example could
+not do this.) The raw scale is dominated by a few very high pollution days, so the
+log scale, where the data are closer to bivariate normal, is the better description
+of the typical relationship. The log-log slope is an elasticity: a 1% rise in PM10
+goes with about b% rise in PM2.5.
+
+What the measurement-error argument does and does not give.
+  * Orthogonal regression is the maximum-likelihood fit of a straight-line
+    errors-in-variables model when the errors in x and y are independent,
+    normal, and have EQUAL variance (with a known ratio, Deming regression).
+    With an unknown ratio the slope is not identified from means and
+    covariances alone.
+  * PM2.5 is part of PM10: every particle counted in PM2.5 is also counted in
+    PM10. The two variables are therefore physically linked, not two noisy
+    readings of one hidden quantity. A line through them describes the typical
+    fine-to-coarse split, and the structural errors-in-variables reading is weak.
+  * The two quantities may also be measured by different instruments or methods
+    with different error sizes, and rows where PM2.5 exceeds PM10 point to
+    instrument error. No replicate measurements exist to estimate error variances.
+  * Standardising both variables does not remove the assumption. It sets the
+    error-variance ratio to s_y^2 / s_x^2.
+  * For predicting PM2.5 from PM10 at the same monitors, OLS remains the
+    appropriate fit even when PM10 contains error.
+  * The Deming sensitivity figures show the slope as a function of the assumed ratio.
+
+Dependence. Monitor readings are autocorrelated in time and the monitors are
+spatially related, so standard errors, coverage bands and the PC1 angle SE that
+assume independent rows are too small. The block bootstrap respects time order
+within each monitor, but not the link between monitors.
+
+Figures saved in ./figures, tables in ./tables
